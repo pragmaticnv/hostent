@@ -26,9 +26,9 @@ export default function PatientDashboard() {
   const { data: session } = useSession()
 
   const stats = [
-    { label: "Total Records", value: "12", icon: FileText, color: "text-blue-600", bg: "bg-blue-50" },
-    { label: "Medications", value: "4 Active", icon: Stethoscope, color: "text-emerald-600", bg: "bg-emerald-50" },
-    { label: "Next Visit", value: "Oct 24", icon: Calendar, color: "text-amber-600", bg: "bg-amber-50" },
+    { label: "Total Records", value: "12", icon: FileText, color: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-900/20" },
+    { label: "Medications", value: "4 Active", icon: Stethoscope, color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-900/20" },
+    { label: "Next Visit", value: "Oct 24", icon: Calendar, color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-50 dark:bg-amber-900/20" },
     { label: "Health Score", value: "82/100", icon: TrendingUp, color: "text-primary", bg: "bg-primary/5" },
   ]
 
@@ -100,7 +100,7 @@ export default function PatientDashboard() {
                  >
                    <Card className="border-primary/5 hover:border-primary/20 hover:bg-muted/5 transition-all rounded-2xl cursor-pointer group">
                      <CardContent className="p-4 py-5 flex items-center gap-5">
-                       <div className="w-12 h-12 rounded-full border-2 border-primary/10 flex items-center justify-center bg-white group-hover:bg-primary/5 group-hover:border-primary/30 transition-colors">
+                       <div className="w-12 h-12 rounded-full border-2 border-primary/10 flex items-center justify-center bg-background group-hover:bg-primary/5 group-hover:border-primary/30 transition-colors">
                           <FileText className="w-5 h-5 text-primary" />
                        </div>
                        <div className="flex-1 overflow-hidden">
@@ -146,7 +146,7 @@ export default function PatientDashboard() {
                      <div className="flex items-end gap-3">
                         <span className="text-5xl font-black text-primary">76</span>
                         <span className="text-muted-foreground font-bold mb-1">BPM</span>
-                        <Badge className="bg-emerald-50 text-emerald-600 border-none mb-1 ml-auto">NORMAL</Badge>
+                        <Badge className="bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 border-none mb-1 ml-auto">NORMAL</Badge>
                      </div>
                      <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
                         <div className="h-full bg-primary w-[75%]" />
@@ -171,7 +171,7 @@ export default function PatientDashboard() {
                   {[
                     { doctor: "Dr. Ananya Roy", special: "Cardiologist", time: "Oct 24, 10:30 AM" },
                   ].map((appt, i) => (
-                    <div key={i} className="flex gap-4 p-4 rounded-2xl bg-white border border-primary/5 shadow-sm group cursor-pointer hover:shadow-md transition-shadow">
+                    <div key={i} className="flex gap-4 p-4 rounded-2xl bg-card border border-primary/5 shadow-sm group cursor-pointer hover:shadow-md transition-shadow">
                        <div className="w-12 h-12 rounded-xl bg-muted/30 flex items-center justify-center shrink-0">
                           <p className="text-sm font-black text-muted-foreground">{appt.time.split(' ')[1]}</p>
                        </div>

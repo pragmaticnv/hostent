@@ -23,6 +23,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 export default function DashboardLayout({
   children,
@@ -91,7 +92,7 @@ export default function DashboardLayout({
 
         <div className="p-4 border-t space-y-4">
            {/* Profile Identity Card */}
-           <div className="p-3 rounded-2xl bg-white border shadow-sm flex items-center gap-3">
+           <div className="p-3 rounded-2xl bg-card border shadow-sm flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary">
                 {session?.user?.name?.[0]?.toUpperCase() || "H"}
               </div>
@@ -116,7 +117,7 @@ export default function DashboardLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-h-0 relative">
         {/* Header (Top Navbar) */}
-        <header className="h-16 border-b flex items-center justify-between px-6 bg-white shrink-0">
+        <header className="h-16 border-b flex items-center justify-between px-6 bg-background shrink-0">
           <div className="flex items-center gap-4 lg:hidden">
              <button onClick={() => setIsMobileMenuOpen(true)}>
                 <Menu className="w-6 h-6" />
@@ -130,7 +131,7 @@ export default function DashboardLayout({
                 <input 
                   type="text" 
                   placeholder="Search records, appointments..." 
-                  className="w-full h-10 pl-10 pr-4 bg-muted/30 border-transparent rounded-xl focus:bg-white focus:border-primary/20 focus:ring-0 transition-all text-sm outline-none"
+                  className="w-full h-10 pl-10 pr-4 bg-muted/30 border-transparent rounded-xl focus:bg-card focus:border-primary/20 focus:ring-0 transition-all text-sm outline-none"
                 />
              </div>
           </div>
@@ -138,14 +139,15 @@ export default function DashboardLayout({
           <div className="flex items-center gap-3">
              <div className="p-2 relative bg-muted/30 rounded-full hover:bg-muted transition-colors cursor-pointer">
                 <Bell className="w-5 h-5 text-muted-foreground" />
-                <span className="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full border-2 border-white" />
+                <span className="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full border-2 border-background" />
              </div>
-             <Link href="/dashboard/records/upload">
-               <Button size="sm" className="hidden sm:flex gap-2 rounded-lg shadow-sm">
-                 <Plus className="w-4 h-4" /> Upload Record
-               </Button>
-             </Link>
-          </div>
+              <ThemeToggle />
+              <Link href="/dashboard/records/upload">
+                <Button size="sm" className="hidden sm:flex gap-2 rounded-lg shadow-sm">
+                  <Plus className="w-4 h-4" /> Upload Record
+                </Button>
+              </Link>
+            </div>
         </header>
 
         {/* Dynamic Page Content */}
@@ -169,7 +171,7 @@ export default function DashboardLayout({
                animate={{ x: 0 }}
                exit={{ x: "-100%" }}
                transition={{ type: "spring", damping: 25, stiffness: 200 }}
-               className="absolute top-0 left-0 bottom-0 w-[280px] bg-white flex flex-col"
+               className="absolute top-0 left-0 bottom-0 w-[280px] bg-background flex flex-col"
              >
                 <div className="p-6 border-b flex items-center justify-between">
                   <div className="flex items-center gap-2">

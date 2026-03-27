@@ -85,7 +85,7 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-muted/30 flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-muted/20 flex flex-col items-center justify-center p-4">
       <Link href="/" className="absolute top-8 left-8 flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
         <ArrowLeft className="w-4 h-4" />
         Back to Home
@@ -105,14 +105,14 @@ export default function SignupPage() {
         </div>
 
         <Tabs defaultValue="PATIENT" onValueChange={(v) => setRole(v as any)} className="w-full">
-          <TabsList className="grid grid-cols-3 mb-8 h-12 p-1 bg-white border border-primary/10 shadow-sm rounded-xl">
+          <TabsList className="grid grid-cols-3 mb-8 h-12 p-1 bg-card border border-primary/10 shadow-sm rounded-xl">
             <TabsTrigger value="PATIENT" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white">Patient</TabsTrigger>
             <TabsTrigger value="DOCTOR" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white">Doctor</TabsTrigger>
             <TabsTrigger value="ADMIN" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white">Clinic</TabsTrigger>
           </TabsList>
 
           <Card className="border-primary/10 shadow-xl shadow-primary/5 rounded-2xl overflow-hidden border-t-4 border-t-primary">
-            <CardHeader className="bg-white">
+            <CardHeader className="bg-card">
               <div className="flex items-center justify-between">
                 <div>
                    <CardTitle className="text-2xl font-bold tracking-tight">
@@ -130,7 +130,7 @@ export default function SignupPage() {
               </div>
             </CardHeader>
 
-            <CardContent className="bg-white pt-6">
+            <CardContent className="bg-card pt-6">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                   <FormField

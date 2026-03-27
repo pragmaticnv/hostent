@@ -14,22 +14,22 @@ const stats = [
 const features = [
   {
     icon: Brain,
-    color: "text-violet-600",
-    bg: "bg-violet-50",
+    color: "text-violet-600 dark:text-violet-400",
+    bg: "bg-violet-50 dark:bg-violet-900/10",
     title: "AI Document Extraction",
     desc: "Upload any prescription, lab report, or discharge summary. Our AI reads and structures it instantly — even handwritten."
   },
   {
     icon: Activity,
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
+    color: "text-emerald-600 dark:text-emerald-400",
+    bg: "bg-emerald-50 dark:bg-emerald-900/10",
     title: "Longitudinal Timeline",
     desc: "Every visit, medication, and test result is chronologically mapped into one continuous health narrative."
   },
   {
     icon: Shield,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
+    color: "text-blue-600 dark:text-blue-400",
+    bg: "bg-blue-50 dark:bg-blue-900/10",
     title: "ABDM Compliant",
     desc: "Fully integrated with Ayushman Bharat Digital Mission. Link your ABHA ID and share records with any provider."
   },
@@ -67,9 +67,9 @@ const personas = [
 
 export default function HomePage() {
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-hidden bg-background">
       {/* ── HERO ── */}
-      <section className="relative min-h-[92vh] flex items-center bg-gradient-to-br from-slate-50 via-white to-teal-50/30">
+      <section className="relative min-h-[92vh] flex items-center bg-gradient-to-br from-background via-background to-primary/10 dark:from-background dark:via-background dark:to-primary/20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -89,7 +89,7 @@ export default function HomePage() {
               <Link href="/signup" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-primary text-white font-bold shadow-xl shadow-primary/25 hover:bg-primary/90 hover:scale-[1.02] transition-all text-base">
                 I&apos;m a Patient <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/solutions" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white text-foreground font-bold border hover:border-primary/30 hover:bg-primary/5 transition-all text-base">
+              <Link href="/solutions" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-card text-card-foreground font-bold border hover:border-primary/30 hover:bg-primary/5 transition-all text-base">
                 I&apos;m a Doctor / Clinic
               </Link>
             </div>
@@ -141,7 +141,7 @@ export default function HomePage() {
       </section>
 
       {/* ── STATS ── */}
-      <section className="bg-primary py-14">
+      <section className="bg-primary/95 dark:bg-primary/10 py-14 border-y border-primary/20">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((s, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="text-center">
@@ -153,7 +153,7 @@ export default function HomePage() {
       </section>
 
       {/* ── FEATURES TEASER ── */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-background border-t">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <span className="text-primary text-sm font-bold uppercase tracking-widest">Core Capabilities</span>
@@ -163,7 +163,7 @@ export default function HomePage() {
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             {features.map((f, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="p-8 rounded-3xl border hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 transition-all group">
+                className="p-8 rounded-3xl border bg-card/50 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 transition-all group">
                 <div className={`w-14 h-14 rounded-2xl ${f.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                   <f.icon className={`w-7 h-7 ${f.color}`} />
                 </div>
@@ -181,7 +181,7 @@ export default function HomePage() {
       </section>
 
       {/* ── PERSONAS ── */}
-      <section className="py-24 bg-slate-50">
+      <section className="py-24 bg-muted/20 dark:bg-muted/5">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <span className="text-primary text-sm font-bold uppercase tracking-widest">Built For Everyone</span>
@@ -190,7 +190,7 @@ export default function HomePage() {
           <div className="grid md:grid-cols-3 gap-8">
             {personas.map((p, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }}
-                className="rounded-3xl overflow-hidden border bg-white hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                className="rounded-3xl overflow-hidden border bg-card hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
                 <div className={`h-3 bg-gradient-to-r ${p.color}`} />
                 <div className="p-8">
                   <div className="text-4xl mb-4">{p.icon}</div>

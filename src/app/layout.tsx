@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   description: "A complete full-stack platform for patients, doctors, and hospital admins with AI document structuring and ABDM compliance.",
 };
 
+import { ThemeProvider } from "@/components/providers/theme-provider";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -36,10 +38,17 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
-        <AuthProvider>
-          {children}
-          <Toaster position="bottom-right" richColors />
-        </AuthProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <AuthProvider>
+            {children}
+            <Toaster position="bottom-right" richColors />
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

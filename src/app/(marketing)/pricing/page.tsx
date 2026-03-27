@@ -104,7 +104,7 @@ export default function PricingPage() {
       </section>
 
       {/* INDIVIDUAL PLANS */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-center font-display text-3xl font-bold mb-12">Individual & Family Plans</h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -151,7 +151,7 @@ export default function PricingPage() {
       </section>
 
       {/* ENTERPRISE */}
-      <section className="py-20 bg-slate-50 border-t">
+      <section className="py-20 bg-muted/5 border-t">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl font-bold">Enterprise & Provider Plans</h2>
@@ -178,7 +178,7 @@ export default function PricingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-white border-t">
+      <section className="py-20 bg-background border-t">
         <div className="max-w-3xl mx-auto px-6">
           <h2 className="font-display text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
           <div className="space-y-6">

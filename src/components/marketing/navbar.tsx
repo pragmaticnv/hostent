@@ -13,6 +13,8 @@ const navLinks = [
   { label: "Pricing", href: "/pricing" },
 ]
 
+import { ThemeToggle } from "@/components/ui/theme-toggle"
+
 export default function MarketingNavbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
@@ -29,7 +31,7 @@ export default function MarketingNavbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled
-          ? "bg-white/90 backdrop-blur-xl border-b border-border/50 shadow-sm"
+          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-sm"
           : "bg-transparent"
       )}
     >
@@ -41,7 +43,7 @@ export default function MarketingNavbar() {
               <path d="M5 12h14" /><path d="M12 5v14" />
             </svg>
           </div>
-          <span className="font-display text-xl font-bold tracking-tight">HealthStack</span>
+          <span className="font-display text-xl font-bold tracking-tight text-foreground">HealthStack</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -62,8 +64,9 @@ export default function MarketingNavbar() {
           ))}
         </nav>
 
-        {/* CTA Buttons */}
+        {/* CTA Buttons & Theme Toggle */}
         <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
           <Link href="/login" className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors px-4 py-2">
             Login
           </Link>
@@ -76,12 +79,15 @@ export default function MarketingNavbar() {
         </div>
 
         {/* Mobile Menu Toggle */}
-        <button
-          className="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            className="p-2 rounded-lg hover:bg-muted transition-colors"
+            onClick={() => setMobileOpen(!mobileOpen)}
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Dropdown */}
@@ -91,7 +97,7 @@ export default function MarketingNavbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="md:hidden bg-white border-b shadow-xl px-6 pb-6 pt-2 space-y-1"
+            className="md:hidden bg-background border-b shadow-xl px-6 pb-6 pt-2 space-y-1"
           >
             {navLinks.map((link) => (
               <Link

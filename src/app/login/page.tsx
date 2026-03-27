@@ -79,7 +79,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-muted/30 flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-muted/20 flex flex-col items-center justify-center p-4">
       <Link href="/" className="absolute top-8 left-8 flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
         <ArrowLeft className="w-4 h-4" />
         Back to Home
@@ -99,13 +99,13 @@ export default function LoginPage() {
         </div>
 
         <Tabs defaultValue="PASSWORD" onValueChange={(v) => setMethod(v as any)} className="w-full">
-          <TabsList className="grid grid-cols-2 mb-8 h-11 p-1 bg-white border border-primary/10 shadow-sm rounded-xl">
+          <TabsList className="grid grid-cols-2 mb-8 h-11 p-1 bg-card border border-primary/10 shadow-sm rounded-xl">
             <TabsTrigger value="PASSWORD" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white">Email & PW</TabsTrigger>
             <TabsTrigger value="OTP" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white">OTP Login</TabsTrigger>
           </TabsList>
 
           <Card className="border-primary/10 shadow-2xl shadow-primary/5 rounded-2xl overflow-hidden border-t-4 border-t-primary">
-            <CardHeader className="bg-white pb-6">
+            <CardHeader className="bg-card pb-6">
               <CardTitle className="text-xl font-bold flex items-center gap-2">
                 {method === "PASSWORD" ? <Lock className="w-4 h-4 text-primary" /> : <Smartphone className="w-4 h-4 text-primary" />}
                 {method === "PASSWORD" ? "Secure Login" : "Fast OTP Verification"}
@@ -115,7 +115,7 @@ export default function LoginPage() {
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="bg-white">
+            <CardContent className="bg-card">
               {method === "PASSWORD" ? (
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">

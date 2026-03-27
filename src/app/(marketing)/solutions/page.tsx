@@ -9,7 +9,7 @@ const solutions = [
     id: "patients",
     icon: UserRound,
     color: "text-teal-600",
-    bg: "bg-teal-50",
+    bg: "bg-teal-50 dark:bg-teal-950/20",
     gradient: "from-teal-500 to-emerald-500",
     audience: "For Patients",
     title: "Take ownership of your health",
