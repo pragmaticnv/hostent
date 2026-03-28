@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import Chatbot from "@/components/chatbot/chatbot";
 
 export default function RootLayout({
   children,
@@ -46,6 +47,7 @@ export default function RootLayout({
         >
           <AuthProvider>
             {children}
+            <Chatbot />
             <Toaster position="bottom-right" richColors />
           </AuthProvider>
         </ThemeProvider>

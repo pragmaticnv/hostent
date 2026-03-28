@@ -19,7 +19,8 @@ import {
   Plus,
   LogOut,
   Search,
-  Bell
+  Bell,
+  Sparkles
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -37,6 +38,7 @@ export default function DashboardLayout({
 
   const navItems = [
     { name: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
+    { name: "AI Analysis", icon: Sparkles, href: "/dashboard/ai-analysis" },
     { name: "Health Records", icon: FileText, href: "/dashboard/records" },
     { name: "Appointments", icon: Calendar, href: "/dashboard/appointments" },
     { name: "My Doctors", icon: UserRound, href: "/dashboard/doctors" },
